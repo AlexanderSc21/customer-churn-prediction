@@ -9,6 +9,7 @@ Usage:
 (adjust INPUT_PATH below if the data is in a different location)
 """
 
+import numpy as np
 import pandas as pd
 import joblib
 import logging
@@ -36,7 +37,7 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
         logging.FileHandler(LOG_PATH),
-        logging.StreamHandler(),  # also prints to console
+        logging.StreamHandler(), 
     ],
 )
 logger = logging.getLogger(__name__)
@@ -90,14 +91,6 @@ def predict(df):
     return prob_churn
 
 
-def classify_risk(prob):
-    if prob > HIGH_RISK_THRESHOLD:
-        return "HIGH"
-    elif prob > MEDIUM_RISK_THRESHOLD:
-        return "MEDIUM"
-    return "LOW"
-
-
 def main():
     start = datetime.now()
     logger.info(f"--- Pipeline run started: {start} ---")
@@ -112,7 +105,14 @@ def main():
         "customerID": ids,
         "prob_churn": prob_churn.round(4),
     })
-    result["risk_level"] = result["prob_churn"].apply(classify_risk)
+    result["risk_level"] = np.select(
+        [
+            result["prob_churn"] > HIGH_RISK_THRESHOLD,
+            result["prob_churn"] > MEDIUM_RISK_THRESHOLD,
+        ],
+        ["HIGH", "MEDIUM"],
+        default="LOW",
+    )
 
     Path(OUTPUT_PATH).parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(OUTPUT_PATH, index=False)

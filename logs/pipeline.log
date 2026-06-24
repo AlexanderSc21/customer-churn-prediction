@@ -12,3 +12,10 @@
 2026-06-23 15:42:15,929 - INFO - HIGH risk customers detected: 1101
 2026-06-23 15:42:15,929 - INFO - File exported to: data/predictions/predictions.csv
 2026-06-23 15:42:15,929 - INFO - --- Pipeline run finished: 2026-06-23 15:42:15.929381 (duration: 0:00:01.522755) ---
+2026-06-24 02:29:59,946 - INFO - --- Pipeline run started: 2026-06-24 02:29:59.945957 ---
+2026-06-24 02:29:59,946 - INFO - Reading data from: data/raw/telco_customer_churn.csv
+2026-06-24 02:29:59,980 - INFO - Records read: 7043
+2026-06-24 02:30:09,882 - INFO - Predictions generated: 7043
+2026-06-24 02:30:09,882 - INFO - HIGH risk customers detected: 1101
+2026-06-24 02:30:09,883 - INFO - File exported to: data/predictions/predictions.csv
+2026-06-24 02:30:09,883 - INFO - --- Pipeline run finished: 2026-06-24 02:30:09.883229 (duration: 0:00:09.937286) ---
