@@ -58,7 +58,7 @@ customer-churn-prediction/
 
 ### 1. Exploratory Data Analysis
 - Audit of data quality: missing values, duplicates, data types
-- Investigation of 11 hidden missing values in `TotalCharges` (stored as empty strings, not NaN). All occurred exclusively among customers with `tenure = 0`, classified as MAR (Missing At Random) and confirmed via a Mann-Whitney U test. The affected records were removed, since imputing `TotalCharges` from `MonthlyCharges` would require assuming a completed billing cycle that tenure = 0 does not guarantee. At 0.16% of the dataset, removal had negligible impact.
+- Investigation of 11 hidden missing values in `TotalCharges` (stored as empty strings, not NaN). All occurred exclusively among customers with `tenure = 0`, classified as MAR (Missing At Random). The affected records were removed, since imputing `TotalCharges` from `MonthlyCharges` would require assuming a completed billing cycle that tenure = 0 does not guarantee. At 0.16% of the dataset, removal had negligible impact.
 - Univariate and bivariate analysis of numerical and categorical variables
 - Correlation analysis revealing multicollinearity between `TotalCharges`, `tenure`, and `MonthlyCharges`
 - Cleaned dataset exported to `data/interim/` as the input for preprocessing
