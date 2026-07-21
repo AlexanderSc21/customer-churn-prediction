@@ -96,7 +96,7 @@ The selected model achieves a **ROC-AUC of 0.8382** and detects **77.8% of churn
 
 **Churn rate by segment (univariate analysis)**
 
-![Churn Rate by Categorical Variables](images/churn_rate_by_categorical_variables.png)
+![Churn Rate by Categorical Variables](images/04_categorical_vs_churn.png)
 
 | Variable | Highest-risk group | Churn | Lowest-risk group | Churn |
 |---|---|---:|---|---:|
