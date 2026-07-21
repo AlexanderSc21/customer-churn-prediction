@@ -94,23 +94,56 @@ The selected model achieves a **ROC-AUC of 0.8382** and detects **77.8% of churn
 
 ### Key Findings
 
-**Factors that increase churn risk:**
+**Churn rate by segment (univariate analysis)**
+
+![Churn Rate by Categorical Variables](images/churn_rate_by_categorical_variables.png)
+
+| Variable | Highest-risk group | Churn | Lowest-risk group | Churn |
+|---|---|---:|---|---:|
+| Payment Method | Electronic check | 45.3% | Credit card (automatic) | 15.3% |
+| Contract | Month-to-month | 42.7% | Two year | 2.8% |
+| Internet Service | Fiber optic | 41.9% | DSL | 19.0% |
+| Online Security | No | 41.8% | Yes | 14.6% |
+| Senior Citizen | Yes | 41.7% | No | 23.7% |
+| Tech Support | No | 41.6% | Yes | 15.2% |
+| Online Backup | No | 39.9% | Yes | 21.6% |
+| Device Protection | No | 39.1% | Yes | 22.5% |
+| Streaming Movies | No | 33.7% | Yes | 30.0% |
+| Paperless Billing | Yes | 33.6% | No | 16.4% |
+| Streaming TV | No | 33.5% | Yes | 30.1% |
+| Partner | No | 33.0% | Yes | 19.7% |
+| Dependents | No | 31.3% | Yes | 15.5% |
+
+*Customers with no internet service at all show the lowest churn on internet-dependent add-ons (7.4% across Online Security, Online Backup, Device Protection, Tech Support, and both Streaming categories) — a structural artifact of not having the product, not an actionable comparison. Gender (27.0% vs. 26.2%) and Phone Service (26.7% vs. 25.0%) showed negligible differences and are not meaningful churn drivers.*
+
+The univariate rates above show raw churn per category; the logistic regression coefficients below show each factor's effect after controlling for all other variables:
+
+**Factors that increase churn risk (model coefficients):**
 - Fiber optic internet service (strongest predictor, coefficient: +0.81)
 - Electronic check payment method
 - Paperless billing
 - Streaming TV and Movies subscriptions
 
-**Factors that reduce churn risk:**
+**Factors that reduce churn risk (model coefficients):**
 - Long-term contracts (one year and two year)
 - Higher tenure — longer-standing customers are significantly more loyal
 - Online Security subscription
 - Having dependents
 
 ### Business Recommendations
-- **Convert month-to-month customers to annual contracts** — contract type is the most actionable retention lever identified by the model
-- **Investigate fiber optic service** — the high churn rate may reflect a gap between pricing and perceived value
-- **Promote add-on services** (Online Security, Tech Support) as retention tools
-- **Target electronic check and paperless billing customers** with proactive outreach campaigns
+
+**High-priority, directly actionable:**
+1. **Incentivize the shift from month-to-month to annual contracts.** Contract length shows the widest churn gradient in the dataset (42.7% → 11.3% → 2.8%) and remains the single most actionable retention lever — a discount or free-month offer for switching to a one- or two-year term could meaningfully cut churn among the largest at-risk group.
+2. **Migrate Electronic Check users to automatic payment methods.** Electronic check carries the highest churn rate of any single category (45.3%), roughly triple automatic bank transfer or credit card (15–17%). This likely reflects lower payment "stickiness" rather than the payment method itself causing churn. A low-cost autopay migration incentive (e.g., a small statement credit) is worth testing.
+3. **Bundle protective add-ons into a retention offer.** Online Security, Tech Support, Online Backup, and Device Protection all follow the same pattern: churn is roughly 1.7–2.9x higher without the service than with it. Package them as a discounted "protection bundle" and offer it proactively to accounts flagged as medium/high risk by the pipeline, rather than upselling each one individually.
+4. **Audit the Fiber Optic value proposition.** At 41.9% churn vs. 19.0% for DSL, fiber is the highest-risk internet tier despite being the premium product — worth a focused review of pricing, reliability, or support quality specific to this segment.
+
+**Segmentation signals — not levers, but useful for prioritizing outreach:**
+- Senior citizens (41.7% vs. 23.7%), customers without a partner (33.0% vs. 19.7%), and customers without dependents (31.3% vs. 15.5%) all churn at meaningfully higher rates. None of these can be changed by the business, but they help **prioritize which flagged accounts get contacted first**.
+- Paperless billing customers churn at roughly double the rate of paper-billing customers (33.6% vs. 16.4%) — more likely a proxy for lower switching friction than a direct cause. Useful as a scoring input, not something to reverse.
+
+**Confirmed non-drivers (for analytical completeness):**
+- Gender and Phone Service show negligible differences (≤2 points) across categories and were not meaningful predictors in this dataset — worth stating explicitly to show the full variable set was evaluated rather than cherry-picked.
 
 ---
 
