@@ -37,7 +37,7 @@ logging.basicConfig(
     format="%(asctime)s - %(levelname)s - %(message)s",
     handlers=[
         logging.FileHandler(LOG_PATH),
-        logging.StreamHandler(), 
+        logging.StreamHandler(),
     ],
 )
 logger = logging.getLogger(__name__)
@@ -95,12 +95,17 @@ def main():
     start = datetime.now()
     logger.info(f"--- Pipeline run started: {start} ---")
 
+    # Extract
     df_raw = load_data(INPUT_PATH)
+
+    # Transform
     df_processed, ids = clean_and_transform(df_raw)
     df_processed = scale_data(df_processed)
 
+    # Predict
     prob_churn = predict(df_processed)
 
+    # Build results
     result = pd.DataFrame({
         "customerID": ids,
         "prob_churn": prob_churn.round(4),
@@ -114,12 +119,17 @@ def main():
         default="LOW",
     )
 
+    # Export
     Path(OUTPUT_PATH).parent.mkdir(parents=True, exist_ok=True)
     result.to_csv(OUTPUT_PATH, index=False)
 
+    # Risk distribution report
     n_high = (result["risk_level"] == "HIGH").sum()
+    n_medium = (result["risk_level"] == "MEDIUM").sum()
+    n_low = (result["risk_level"] == "LOW").sum()
+
     logger.info(f"Predictions generated: {len(result)}")
-    logger.info(f"HIGH risk customers detected: {n_high}")
+    logger.info(f"Risk Distribution -> HIGH: {n_high} ({n_high/len(result)*100:.1f}%) | MEDIUM: {n_medium} ({n_medium/len(result)*100:.1f}%) | LOW: {n_low} ({n_low/len(result)*100:.1f}%)")
     logger.info(f"File exported to: {OUTPUT_PATH}")
     logger.info(f"--- Pipeline run finished: {datetime.now()} (duration: {datetime.now() - start}) ---")
 
